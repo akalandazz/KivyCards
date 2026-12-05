@@ -1,9 +1,17 @@
-from kivy.app import App 
+import sys
+from pathlib import Path
+
+import kivy.properties as props
+from kivy.app import App
 from kivy.lang import Builder
+from kivy.resources import resource_add_path
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.gridlayout import GridLayout
-import kivy.properties as props
 from kivy.utils import get_color_from_hex
+
+# Find bundled images (img2.jpg, img3.jpg) regardless of the working directory.
+# A PyInstaller build unpacks them to sys._MEIPASS; otherwise they sit next to this file.
+resource_add_path(getattr(sys, "_MEIPASS", str(Path(__file__).resolve().parent)))
 
 Builder.load_string("""
 #:import Window kivy.core.window.Window
@@ -159,4 +167,9 @@ class SimpleApp(App):
 
 
 
-SimpleApp().run()
+def main():
+	SimpleApp().run()
+
+
+if __name__ == "__main__":
+	main()
